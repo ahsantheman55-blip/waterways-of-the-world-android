@@ -431,25 +431,20 @@ class MainActivity : AppCompatActivity(),
         }
     }
 
-    private fun showAudioCreditsDialog() {
+        private fun showAudioCreditsDialog() {
         val loadedCount = localAudio.loadedCreativeCommonsCount
-        val msg = "Bundled Wikimedia Commons Creative Commons and Public Domain water recordings loaded: " + loadedCount + " of 6.
-
-" +
-            "1. Welling rivulet in the woods (stephan, Public Domain) - canals
-" +
-            "2. Swale (Ksd5, CC0) - steady rivers and calibrated ocean swell
-" +
-            "3. Shallow small river with stony riverbed (stephan, Public Domain) - stony rivers
-" +
-            "4. Santa Cruz river running high and fast (Matthewcasebier, CC BY-SA 4.0) - fast rivers
-" +
-            "5. Rivernoise (Secretlondon, CC BY-SA 3.0) - estuaries and inland seas
-" +
-            "6. Water fall (Benzband, CC BY-SA 3.0) - brisk rapids and narrow straits
-
-" +
+        val msg = listOf(
+            "Bundled Wikimedia Commons Creative Commons and Public Domain water recordings loaded: " + loadedCount + " of 6.",
+            "",
+            "1. Welling rivulet in the woods (stephan, Public Domain) - canals",
+            "2. Swale (Ksd5, CC0) - steady rivers and calibrated ocean swell",
+            "3. Shallow small river with stony riverbed (stephan, Public Domain) - stony rivers",
+            "4. Santa Cruz river running high and fast (Matthewcasebier, CC BY-SA 4.0) - fast rivers",
+            "5. Rivernoise (Secretlondon, CC BY-SA 3.0) - estuaries and inland seas",
+            "6. Water fall (Benzband, CC BY-SA 3.0) - brisk rapids and narrow straits",
+            "",
             "Vessel acoustic presence across all four boat classes and bank-scenery chimes are synthesized in real time."
+        ).joinToString("\n")
 
         AlertDialog.Builder(this)
             .setTitle("Audio Credits and Licences")
